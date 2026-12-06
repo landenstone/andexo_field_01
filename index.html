@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#080C0B">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080C0B">
+<title>ANDEXO FIELD-01</title>
+
+<style>
+:root {
+  --bg: #080C0B;
+  --panel: #121A17;
+  --green: #B6D7B5;
+  --muted: #829287;
+  --amber: #D99B43;
+  --line: #26332C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(182,215,181,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182,215,181,.025) 1px, transparent 1px),
+    var(--bg);
+  background-size: 28px 28px;
+  color: var(--green);
+  font-family: "Courier New", monospace;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.online {
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 24px auto;
+}
+
+.section-label {
+  color: var(--amber);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.system {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+
+.time {
+  font-size: clamp(35px, 7vw, 58px);
+  font-weight: bold;
+}
+
+.date, .muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status {
+  text-align: right;
+  line-height: 2;
+  font-size: 12px;
+}
+
+.workspace {
+  margin-top: 25px;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.app {
+  background: rgba(18,26,23,.92);
+  border: 1px solid var(--line);
+  padding: 20px 12px;
+  min-height: 105px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.app:active {
+  border-color: var(--amber);
+  background: #1b2922;
+}
+
+.app-icon {
+  color: var(--amber);
+  font-size: 22px;
+  margin-bottom: 13px;
+}
+
+.app-name {
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+
+.app-desc {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.notes {
+  margin-top: 25px;
+  background: rgba(18,26,23,.92);
+  border: 1px solid var(--line);
+  padding: 16px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+  background: transparent;
+  color: var(--green);
+  border: none;
+  outline: none;
+  font: 13px "Courier New", monospace;
+  margin-top: 12px;
+}
+
+footer {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 500px) {
+  body { padding: 16px; }
+  .apps { grid-template-columns: repeat(2, 1fr); }
+}
+  
+/* OPTICAL ENGINEERING PANEL */
+
+.optics-panel {
+  margin-top: 25px;
+  padding: 18px;
+  background: rgba(18,26,23,.95);
+  border: 1px solid var(--line);
+}
+
+.optics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.optics-status {
+  color: var(--amber);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.optics-display {
+  border: 1px solid var(--line);
+  background: #080C0B;
+  padding: 12px;
+}
+
+.optics-display svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.optics-readouts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.readout {
+  border-left: 2px solid var(--amber);
+  padding: 8px;
+  background: #0D1411;
+}
+
+.readout-label {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.readout-value {
+  color: var(--green);
+  font-size: 15px;
+  margin-top: 7px;
+}
+
+.optics-footer {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 500px) {
+  .optics-readouts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div>
+    <div class="logo">ANDEXO</div>
+    <div class="subtitle">FIELD-01 // OPTICAL WORKSTATION</div>
+  </div>
+  <div class="online">● ONLINE</div>
+</header>
+
+<main>
+  <div class="section-label">SYSTEM / OVERVIEW</div>
+
+  <section class="system">
+    <div>
+      <div class="time" id="clock">00:00</div>
+      <div class="date" id="date">INITIALIZING...</div>
+    </div>
+
+    <div class="status">
+      <div>PLATFORM: ANDROID</div>
+      <div>INTERFACE: FIELD-01</div>
+      <div>STATUS: <span style="color:var(--green)">READY</span></div>
+      <div>MODE: <span style="color:var(--amber)">DEVELOPMENT</span></div>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="section-label">01 / WORKSPACE</div>
+
+    <div class="apps">
+      <div class="app" onclick="openApp('OPTICS')">
+        <div class="app-icon">◉</div>
+        <div class="app-name">OPTICS</div>
+        <div class="app-desc">Optical engineering</div>
+      </div>
+
+      <div class="app" onclick="openApp('TERMINAL')">
+        <div class="app-icon">⌘</div>
+        <div class="app-name">TERMINAL</div>
+        <div class="app-desc">Command interface</div>
+      </div>
+
+      <div class="app" onclick="openApp('RESEARCH')">
+        <div class="app-icon">▤</div>
+        <div class="app-name">RESEARCH</div>
+        <div class="app-desc">Notes and references</div>
+      </div>
+
+      <div class="app" onclick="openApp('PROJECTS')">
+        <div class="app-icon">⌗</div>
+        <div class="app-name">PROJECTS</div>
+        <div class="app-desc">Active development</div>
+      </div>
+
+      <div class="app" onclick="openApp('FILES')">
+        <div class="app-icon">▣</div>
+        <div class="app-name">FILES</div>
+        <div class="app-desc">File management</div>
+      </div>
+
+      <div class="app" onclick="openApp('SYSTEM')">
+        <div class="app-icon">⚙</div>
+        <div class="app-name">SYSTEM</div>
+        <div class="app-desc">Device settings</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="optics-panel">
+
+    <div class="optics-header">
+      <div class="section-label">02 / OPTICAL ENGINEERING</div>
+      <div class="optics-status">● STANDBY</div>
+    </div>
+
+    <div class="optics-display">
+
+      <
+<svg viewBox="0 0 900 220"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Optical axis -->
+  <line x1="15" y1="110" x2="885" y2="110"
+        stroke="#829287" stroke-width="1"
+        stroke-dasharray="5 6"/>
+
+  <!-- Source rays -->
+  <g stroke="#D99B43" stroke-width="2" fill="none">
+    <path d="M35 75 L190 75 L340 110"/>
+    <path d="M35 145 L190 145 L340 110"/>
+
+    <!-- Pinhole to collimator -->
+    <path d="M340 110 L500 65"/>
+    <path d="M340 110 L500 155"/>
+
+    <!-- Collimated rays -->
+    <path d="M500 65 L700 65"/>
+    <path d="M500 155 L700 155"/>
+
+    <!-- Test lens to focal point -->
+    <path d="M700 65 L860 110"/>
+    <path d="M700 155 L860 110"/>
+  </g>
+
+  <!-- Condensing lens -->
+  <path d="M190 45 Q225 110 190 175
+           Q155 110 190 45"
+        fill="#B6D7B5" fill-opacity=".12"
+        stroke="#B6D7B5" stroke-width="2"/>
+
+  <!-- Pinhole plate -->
+  <rect x="333" y="48" width="7" height="52"
+        fill="#829287"/>
+  <rect x="333" y="118" width="7" height="52"
+        fill="#829287"/>
+
+  <!-- Collimating lens -->
+  <path d="M500 45 Q535 110 500 175
+           Q465 110 500 45"
+        fill="#B6D7B5" fill-opacity=".12"
+        stroke="#B6D7B5" stroke-width="2"/>
+
+  <!-- Test lens -->
+  <path d="M700 45 Q735 110 700 175
+           Q665 110 700 45"
+        fill="#B6D7B5" fill-opacity=".12"
+        stroke="#B6D7B5" stroke-width="2"/>
+
+  <!-- Focal point -->
+  <circle cx="860" cy="110" r="5"
+          fill="#D99B43"/>
+
+  <!-- Labels -->
+  <g fill="#829287"
+     font-family="monospace"
+     font-size="12"
+     text-anchor="middle">
+
+    <text x="55" y="28">SOURCE</text>
+    <text x="190" y="202">CONDENSER</text>
+    <text x="337" y="202">PINHOLE</text>
+    <text x="500" y="202">COLLIMATOR</text>
+    <text x="700" y="202">TEST LENS</text>
+    <text x="860" y="28">FOCUS</text>
+  </g>
+
+</svg>
+    </div>
+
+
+<div class="optics-readouts">
+
+  <div class="readout">
+    <div class="readout-label">CONFIGURATION</div>
+    <div class="readout-value">FOCUSING</div>
+  </div>
+
+  <div class="readout">
+    <div class="readout-label">ELEMENTS</div>
+    <div class="readout-value">05</div>
+  </div>
+
+  <div class="readout">
+    <div class="readout-label">MODE</div>
+    <div class="readout-value">SCHEMATIC</div>
+  </div>
+
+</div>
+
+<div class="optics-footer">
+  <span>BENCH-01 / FOCUSING EXPERIMENT</span>
+  <span>SIMULATION INACTIVE</span>
+</div>
+
+
+  </section>
+
+  
+  <section class="notes">
+    <div class="section-label">03 / FIELD NOTES</div>
+    <div class="muted">LOCAL WORKSPACE // SCRATCHPAD</div>
+    <textarea placeholder="Enter observations, equations, or reminders..."></textarea>
+  </section>
+
+  <footer>
+    <span>ANDEXO LABS</span>
+    <span>FIELD-01 / V0.1</span>
+    <span>SYS READY</span>
+  </footer>
+</main>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString([], {
+      weekday: "short",
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    }).toUpperCase();
+}
+
+function openApp(name) {
+  alert(name + " MODULE // NOT YET CONFIGURED");
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("FIELD-01 service worker active"))
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
+</script>
+
+  
+</body>
+</html>

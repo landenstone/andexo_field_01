@@ -1,0 +1,10 @@
+{
+  "name": "ANDEXO FIELD-01",
+  "short_name": "FIELD-01",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080C0B",
+  "theme_color": "#080C0B",
+  "orientation": "landscape"
+}
