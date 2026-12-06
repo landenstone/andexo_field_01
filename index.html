@@ -290,7 +290,7 @@ footer {
         <div class="app-desc">Optical engineering</div>
       </div>
 
-      <div class="app" onclick="openApp('TERMINAL')">
+      <div class="app" onclick="launchAndroidApp('com.termux')">
         <div class="app-icon">⌘</div>
         <div class="app-name">TERMINAL</div>
         <div class="app-desc">Command interface</div>
@@ -466,8 +466,14 @@ function updateClock() {
     }).toUpperCase();
 }
 
-function openApp(name) {
-  alert(name + " MODULE // NOT YET CONFIGURED");
+function launchAndroidApp(packageName) {
+  window.location.href =
+    "intent://#Intent;" +
+    "action=android.intent.action.MAIN;" +
+    "category=android.intent.category.LAUNCHER;" +
+    "package=" + packageName + ";" +
+    "end";
+}
 }
 
 updateClock();
